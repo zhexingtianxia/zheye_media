@@ -1,0 +1,16 @@
+{
+  ".url": {
+    "zheye-media.Application": {
+      "title": "喆也传媒官网",
+      "icon": "images/icon-{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewaySocket": "zheye-media.sock",
+      "gatewayPrefix": "/app/zheye-media",
+      "port": "",
+      "url": "/app/zheye-media/deployment/",
+      "allUsers": false,
+      "control": { "accessPerm": "readonly" }
+    }
+  }
+}

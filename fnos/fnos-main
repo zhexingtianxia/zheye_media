@@ -1,0 +1,41 @@
+#!/bin/bash
+set -eu
+: "${TRIM_APPDEST:?}" "${TRIM_PKGVAR:?}"
+binary="$TRIM_APPDEST/zheye-media"
+socket="$TRIM_APPDEST/zheye-media.sock"
+pidfile="$TRIM_PKGVAR/launcher.pid"
+mkdir -p "$TRIM_PKGVAR"
+
+owned() {
+  [[ -f "$pidfile" ]] && read -r pid < "$pidfile" &&
+    [[ "$pid" =~ ^[0-9]+$ && "$pid" -gt 1 && -O "/proc/$pid" ]] &&
+    [[ "$(readlink -f "/proc/$pid/exe")" == "$(readlink -f "$binary")" ]]
+}
+
+case "${1:-}" in
+  start)
+    if owned; then [[ -S "$socket" ]]; exit; fi
+    if [[ -S "$socket" ]]; then rm -- "$socket"; fi
+    nohup "$binary" --socket "$socket" --site "$TRIM_APPDEST/site" > "$TRIM_PKGVAR/launcher.log" 2>&1 < /dev/null &
+    pid=$!
+    echo "$pid" > "$pidfile"
+    for ((i=0; i<50; i++)); do
+      if [[ -S "$socket" ]] && owned; then exit 0; fi
+      if ! kill -0 "$pid" 2>/dev/null; then break; fi
+      sleep 0.2
+    done
+    if owned; then kill -TERM "$pid"; fi
+    exit 1 ;;
+  stop)
+    if owned; then
+      kill -TERM "$pid"
+      for ((i=0; i<30; i++)); do
+        if ! owned; then break; fi
+        sleep 0.2
+      done
+      if owned; then exit 1; fi
+    fi
+    rm -f -- "$pidfile" "$socket" ;;
+  status) owned && [[ -S "$socket" ]] ;;
+  *) exit 1 ;;
+esac

@@ -1,3 +1,4 @@
+import { siteAsset } from '../sitePath';
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
@@ -235,7 +236,7 @@ export const CaseDetail = () => {
                     onClick={() => openPreview(idx)}
                   >
                     <img
-                      src={previewSrc}
+                      src={siteAsset(previewSrc)}
                       alt={`${caseInfo.title} - 图片 ${idx + 1}`}
                       className={`w-full h-full object-cover ${isDouyinAccountCase ? 'object-top' : 'object-center'} group-hover:scale-105 transition-transform duration-500`}
                       width={isDouyinAccountCase ? 480 : undefined}
@@ -294,7 +295,7 @@ export const CaseDetail = () => {
                   title="点击进入该账号的抖音主页"
                 >
                   <img
-                    src={caseInfo.images[previewIndex]}
+                    src={siteAsset(caseInfo.images[previewIndex])}
                     alt={`Preview ${previewIndex + 1}`}
                     style={{ imageRendering: 'crisp-edges' }}
                     className="w-full h-auto block drop-shadow-2xl cursor-pointer"
@@ -304,7 +305,7 @@ export const CaseDetail = () => {
                 </a>
               ) : (
                 <img
-                  src={caseInfo.images[previewIndex]}
+                  src={siteAsset(caseInfo.images[previewIndex])}
                   alt={`Preview ${previewIndex + 1}`}
                   style={{ imageRendering: 'crisp-edges' }}
                   className="w-full h-auto block drop-shadow-2xl cursor-default"

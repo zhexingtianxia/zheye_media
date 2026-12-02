@@ -1,3 +1,4 @@
+import { siteAsset } from '../sitePath';
 import React from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
@@ -82,7 +83,7 @@ export const Cases = () => {
                 <Link to={`/cases/${item.id}`} className="block w-full h-full flex flex-col">
                   <div className="relative w-full aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-zinc-800">
                     <img 
-                      src={item.img} 
+                      src={siteAsset(item.img)}
                       alt={item.title} 
                       className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                       referrerPolicy="no-referrer"

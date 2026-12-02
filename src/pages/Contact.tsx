@@ -1,3 +1,4 @@
+import { siteAsset } from '../sitePath';
 import React from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
@@ -31,7 +32,7 @@ export const Contact = () => {
             
             <div className="bg-gray-50 dark:bg-white p-4 rounded-2xl border border-gray-100 dark:border-zinc-700 mb-8 inline-block">
               <img 
-                src="/wechat-qr.jpg" 
+                src={siteAsset("/wechat-qr.jpg")}
                 alt="WeChat QR Code" 
                 className="w-64 h-64 object-cover rounded-xl mx-auto"
                 referrerPolicy="no-referrer"

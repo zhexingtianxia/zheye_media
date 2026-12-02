@@ -1,3 +1,4 @@
+import { siteAsset } from '../sitePath';
 import React from 'react';
 import { Navbar } from '../components/Navbar';
 import { Hero } from '../components/Hero';
@@ -31,7 +32,7 @@ export const Home = () => {
                 className="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl dark:shadow-black/30 transition-all duration-300 bg-gray-100 dark:bg-zinc-800 aspect-[1280/497]"
               >
                 <img 
-                  src={partner.img} 
+                  src={siteAsset(partner.img)}
                   alt={partner.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   referrerPolicy="no-referrer"
