@@ -84,7 +84,13 @@ func (l *launcher) change(action string) error {
 		l.record("error", l.failure)
 		return errors.New(l.failure)
 	}
-	server := &http.Server{Handler: http.HandlerFunc(l.website), ReadHeaderTimeout: 5 * time.Second, IdleTimeout: 30 * time.Second}
+	server := &http.Server{
+		Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			l.website(w, r, r.URL.Path, l.index)
+		}),
+		ReadHeaderTimeout: 5 * time.Second,
+		IdleTimeout:       30 * time.Second,
+	}
 	l.server = server
 	l.listener = listener
 	l.started = time.Now()
@@ -105,15 +111,10 @@ func (l *launcher) change(action string) error {
 	return nil
 }
 
-func (l *launcher) website(w http.ResponseWriter, r *http.Request) {
+func (l *launcher) website(w http.ResponseWriter, r *http.Request, requestPath, index string) {
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
-	}
-	preview := strings.HasPrefix(r.URL.Path, "/site/")
-	requestPath, index := r.URL.Path, l.index
-	if preview {
-		requestPath, index = strings.TrimPrefix(requestPath, "/site"), l.previewIndex
 	}
 	name := strings.TrimPrefix(path.Clean(requestPath), "/")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
@@ -169,9 +170,7 @@ func (l *launcher) dashboard() http.HandlerFunc {
 				http.Error(w, "官网服务已停止，请返回启动台启动。", http.StatusServiceUnavailable)
 				return
 			}
-			rewrite := r.Clone(r.Context())
-			rewrite.URL.Path, rewrite.URL.RawPath = requestPath, ""
-			l.website(w, rewrite)
+			l.website(w, r, strings.TrimPrefix(requestPath, "/site"), l.previewIndex)
 			return
 		}
 		w.Header().Set("Cache-Control", "no-store")
@@ -183,7 +182,7 @@ func (l *launcher) dashboard() http.HandlerFunc {
 			l.mu.Lock()
 			state := map[string]any{"version": version, "revision": revision, "os": runtime.GOOS,
 				"arch": runtime.GOARCH, "host": hostname, "kernel": strings.TrimSpace(string(kernel)),
-				"cpu": runtime.NumCPU(), "pid": os.Getpid(), "address": "http://" + l.addr,
+				"cpu": runtime.NumCPU(), "pid": os.Getpid(), "address": l.addr,
 				"running": l.server != nil, "error": l.failure, "started": l.started.Unix()}
 			l.mu.Unlock()
 			writeJSON(w, http.StatusOK, state)
@@ -217,7 +216,7 @@ func (l *launcher) dashboard() http.HandlerFunc {
 func main() {
 	socket := flag.String("socket", "", "fnOS gateway Unix socket")
 	dashboardAddr := flag.String("dashboard", "127.0.0.1:18637", "local dashboard for development")
-	siteAddr := flag.String("site-address", "127.0.0.1:18636", "website listener")
+	siteAddr := flag.String("site-address", "0.0.0.0:3000", "website listener")
 	root := flag.String("site", "dist", "built website directory")
 	flag.Parse()
 
