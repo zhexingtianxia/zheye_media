@@ -2,20 +2,22 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo-square.png" />
+    <link rel="icon" type="image/png" href="./logo-square.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="河南喆也文化传媒有限公司，立足三门峡、辐射全国。抖音官方认证 MCN 机构与直播公会，提供本地生活全案代运营、团购直播、AI 剧情短剧与爆款短视频服务。" />
     <script>
       (() => {
+        const params = new URLSearchParams(window.location.search);
+        const queryTheme = params.get('theme');
         const savedTheme = localStorage.getItem('zheye-theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : prefersDark);
+        const isDark = queryTheme ? queryTheme === 'dark' : savedTheme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
       })();
     </script>
-    <title>Zheye Media | 喆也传媒</title>
+    <title>喆也传媒 | Zheye Media — 新媒体全案与本地生活增长服务商</title>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

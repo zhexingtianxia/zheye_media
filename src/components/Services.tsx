@@ -1,67 +1,78 @@
 import React from 'react';
-import { Smartphone, ShoppingBag, Video, Mic2, BarChart3, Globe } from 'lucide-react';
+import { Store, Video, Sparkles, TrendingUp, Smartphone, BarChart3 } from 'lucide-react';
 
 const services = [
   {
-    icon: <Smartphone size={28} className="sm:w-8 sm:h-8" />,
-    title: "MCN 机构运营",
-    desc: "全平台达人孵化与管理，提供内容策划、流量扶持与商业变现服务。",
-    color: "bg-[#c82e29]"
+    icon: Store,
+    title: '本地生活全案代运营',
+    desc: '聚焦餐饮、酒旅、美业与实体门店，重构团购货盘、达人矩阵与到店核销增长。',
   },
   {
-    icon: <ShoppingBag size={28} className="sm:w-8 sm:h-8" />,
-    title: "直播电商",
-    desc: "专业的直播间搭建与运营团队，助力品牌实现高效的直播带货转化。",
-    color: "bg-[#1a1a1a]"
+    icon: Video,
+    title: '高转化实景团购直播',
+    desc: '门店实景直播间搭建与脚本策划，拉升自然流千次观看成交金额与商品转化率。',
   },
   {
-    icon: <Video size={28} className="sm:w-8 sm:h-8" />,
-    title: "短视频制作",
-    desc: "创意脚本、专业拍摄与后期剪辑，打造具有传播力的爆款短视频内容。",
-    color: "bg-stone-800"
+    icon: Sparkles,
+    title: 'AI 剧情短剧获客',
+    desc: '结合本地品牌与地域文化定制强反转 AI 剧情短剧，低成本高完播，直接挂团购变现。',
   },
   {
-    icon: <Mic2 size={28} className="sm:w-8 sm:h-8" />,
-    title: "娱乐直播",
-    desc: "招募与培养优质才艺主播，提供专业的直播培训与公会运营服务。",
-    color: "bg-[#8a221f]"
+    icon: TrendingUp,
+    title: '垂类老板 IP 与客资转化',
+    desc: '面向装修、家居、3C 与汽修等高客单行业打造专业人设，持续沉淀精准同城线索。',
   },
   {
-    icon: <BarChart3 size={28} className="sm:w-8 sm:h-8" />,
-    title: "品牌全案营销",
-    desc: "基于大数据的品牌营销策略，整合多渠道资源，提升品牌影响力。",
-    color: "bg-stone-700"
+    icon: Smartphone,
+    title: 'MCN 机构与达人孵化',
+    desc: '全平台账号孵化与内容策划，覆盖抖音、视频号、Bilibili 与快手官方机构扶持。',
   },
   {
-    icon: <Globe size={28} className="sm:w-8 sm:h-8" />,
-    title: "本地生活服务",
-    desc: "连接本地商家与消费者，通过新媒体手段赋能实体经济发展。",
-    color: "bg-[#4a100f]"
-  }
+    icon: BarChart3,
+    title: '爆款短视频与数据复盘',
+    desc: '以播放转化与真实核销为导向，持续迭代脚本钩子、拍摄质感与后台投流策略。',
+  },
 ];
 
 export const Services = () => {
   return (
-    <section id="services" className="py-16 lg:py-24 bg-gray-50 dark:bg-zinc-950 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-          <h2 className="text-[#c82e29] font-serif font-bold tracking-wider uppercase text-xs sm:text-sm mb-2">业务领域 Services</h2>
-          <h3 className="text-3xl sm:text-4xl font-serif font-bold text-gray-900 dark:text-zinc-50 mb-4">全方位新媒体解决方案</h3>
-          <p className="text-gray-600 dark:text-zinc-400 text-sm sm:text-base px-4 sm:px-0">我们提供从账号孵化到商业变现的全链路服务，助力企业和个人在新媒体时代乘风破浪。</p>
+    <section
+      id="services"
+      className="bg-slate-50 py-16 transition-colors duration-300 dark:bg-zinc-950 lg:py-22"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <p className="mb-2 font-serif text-xs font-bold uppercase tracking-wider text-[#c82e29] sm:text-sm">
+            业务领域 Services
+          </p>
+          <h2 className="mb-3 font-serif text-3xl font-black text-gray-900 dark:text-zinc-50 sm:text-4xl">
+            全方位新媒体实战解决方案
+          </h2>
+          <p className="text-sm text-gray-600 dark:text-zinc-400 sm:text-base">
+            从账号定位、爆款内容制作到直播带货与到店核销，助力实体商家与品牌把流量变成真业绩。
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {services.map((item, index) => (
-            <div key={index} className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-xl dark:hover:shadow-black/40 transition-all duration-300 border border-gray-100 dark:border-white/10 group flex flex-col items-start sm:block">
-              <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-sm ${item.color} text-[#f4f1ea] flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform shrink-0`}>
-                {item.icon}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {services.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="group rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#c82e29]/30 hover:shadow-lg dark:border-white/10 dark:bg-zinc-900 dark:hover:shadow-black/40 sm:p-7"
+              >
+                <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-[#c82e29] transition-colors group-hover:bg-[#c82e29] group-hover:text-white dark:bg-red-950/40 dark:text-red-400">
+                  <Icon size={24} />
+                </div>
+                <h3 className="mb-2 text-lg font-bold text-gray-900 dark:text-zinc-100">
+                  {item.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-gray-600 dark:text-zinc-400">
+                  {item.desc}
+                </p>
               </div>
-              <div>
-                <h4 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-zinc-100 mb-2 sm:mb-3">{item.title}</h4>
-                <p className="text-gray-500 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">{item.desc}</p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

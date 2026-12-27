@@ -1,62 +1,85 @@
 import React from 'react';
 import { Award, TrendingUp } from 'lucide-react';
+import { siteAsset } from '../sitePath';
 
 export const About = () => {
   return (
-    <section id="about" className="py-16 lg:py-24 bg-white dark:bg-zinc-900 overflow-hidden transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="relative order-2 lg:order-1 mt-8 lg:mt-0">
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <img 
-                src="https://picsum.photos/seed/office/400/500" 
-                className="rounded-2xl shadow-lg w-full h-40 sm:h-64 object-cover mb-4 sm:mb-8"
-                alt="Office"
-                referrerPolicy="no-referrer"
-              />
-              <img 
-                src="https://picsum.photos/seed/team/400/500" 
-                className="rounded-2xl shadow-lg w-full h-40 sm:h-64 object-cover mt-4 sm:mt-8"
-                alt="Team"
-                referrerPolicy="no-referrer"
-              />
+    <section
+      id="about"
+      className="border-t border-gray-200/70 bg-white py-16 transition-colors duration-300 dark:border-white/10 dark:bg-zinc-900 lg:py-22"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* 左侧：用真实服务商家与后台成果图拼贴替换外网假图 */}
+          <div className="relative order-2 lg:order-1">
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+              <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-gray-100 shadow-md dark:border-white/10 dark:bg-zinc-800">
+                <img
+                  src={siteAsset('/optimized/merchants/thumbs/case13.webp')}
+                  alt="金玫瑰大酒店官方号合作实景"
+                  className="aspect-[9/12] w-full object-cover object-top"
+                  loading="eager"
+                />
+              </div>
+              <div className="mt-6 overflow-hidden rounded-2xl border border-gray-200/80 bg-gray-100 shadow-md dark:border-white/10 dark:bg-zinc-800">
+                <img
+                  src={siteAsset('/optimized/merchants/thumbs/case22.webp')}
+                  alt="华硕电脑三门峡六峰路店合作实景"
+                  className="aspect-[9/12] w-full object-cover object-top"
+                  loading="eager"
+                />
+              </div>
             </div>
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="bg-white dark:bg-zinc-950 p-4 sm:p-6 rounded-2xl shadow-xl border border-gray-100 dark:border-white/10 max-w-[140px] sm:max-w-xs text-center transform scale-95 sm:scale-110">
-                <p className="text-3xl sm:text-4xl font-serif font-black text-[#c82e29]">2019</p>
-                <p className="text-gray-500 dark:text-zinc-400 text-[10px] sm:text-sm uppercase tracking-wider font-bold mt-1">成立于 Founded</p>
+
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <div className="rounded-2xl border border-gray-200 bg-white/95 px-6 py-4 text-center shadow-xl backdrop-blur dark:border-white/15 dark:bg-zinc-950/95">
+                <p className="font-serif text-3xl font-black text-[#c82e29] sm:text-4xl">2019</p>
+                <p className="mt-1 text-xs font-bold tracking-wider text-gray-500 dark:text-zinc-400">
+                  成立于三门峡 · 深耕 7 年
+                </p>
               </div>
             </div>
           </div>
 
+          {/* 右侧：品牌资历介绍 */}
           <div className="order-1 lg:order-2">
-            <h2 className="text-[#c82e29] font-serif font-bold tracking-wider uppercase text-xs sm:text-sm mb-2">关于我们 About Us</h2>
-            <h3 className="text-3xl sm:text-4xl font-serif font-bold text-gray-900 dark:text-zinc-50 mb-5 sm:mb-6 leading-tight">豫西地区新媒体行业的<br className="hidden sm:block"/>标杆企业</h3>
-            
-            <p className="text-gray-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed mb-4 sm:mb-6">
-              河南喆也文化传媒有限公司，成立于2019年，是立足三门峡、辐射全国的领先新媒体综合服务机构。
+            <p className="mb-2 font-serif text-xs font-bold uppercase tracking-wider text-[#c82e29] sm:text-sm">
+              关于我们 About Us
             </p>
-            <p className="text-gray-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed mb-8">
-              自成立以来，我们深耕数字内容与直播电商领域，是抖音官方认证的MCN机构与直播公会，并获得了Bilibili、微信视频号、快手等多家主流平台的官方机构认证。
+            <h2 className="mb-5 font-serif text-3xl font-black leading-tight text-gray-900 dark:text-zinc-50 sm:text-4xl">
+              豫西地区新媒体行业的
+              <br className="hidden sm:block" />
+              实战标杆企业
+            </h2>
+
+            <p className="mb-4 text-base leading-relaxed text-gray-600 dark:text-zinc-400 sm:text-lg">
+              河南喆也文化传媒有限公司成立于 2019 年，是立足三门峡、辐射全国的新媒体综合服务机构。
+            </p>
+            <p className="mb-8 text-base leading-relaxed text-gray-600 dark:text-zinc-400 sm:text-lg">
+              我们是抖音官方认证的 MCN 机构与直播公会，并获得 Bilibili、微信视频号、快手等多家主流平台官方机构认证。长期扎根本地实体与垂类赛道，用可核验的播放、成交、核销与客资数据说话。
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-              <div className="flex items-start gap-4 bg-gray-50 dark:bg-zinc-950 sm:bg-transparent sm:dark:bg-transparent p-4 sm:p-0 rounded-xl">
-                <div className="bg-red-50 dark:bg-red-950/30 border border-red-100 dark:border-red-900/50 p-3 rounded-sm text-[#c82e29] dark:text-red-400 shrink-0">
-                  <Award size={24} />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="flex items-start gap-3.5 rounded-2xl border border-gray-200/80 bg-slate-50 p-4 dark:border-white/10 dark:bg-zinc-950">
+                <div className="shrink-0 rounded-xl bg-red-50 p-2.5 text-[#c82e29] dark:bg-red-950/40 dark:text-red-400">
+                  <Award size={22} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-900 dark:text-zinc-100 text-base sm:text-lg">官方认证</h4>
-                  <p className="text-sm text-gray-500 dark:text-zinc-400 mt-1">抖音 MCN / 直播公会</p>
+                  <h3 className="text-base font-bold text-gray-900 dark:text-zinc-100">四大平台官方认证</h3>
+                  <p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">
+                    抖音 MCN / 直播公会 · 视频号 · B站 · 快手
+                  </p>
                 </div>
               </div>
-              <div className="flex items-start gap-4 bg-gray-50 dark:bg-zinc-950 sm:bg-transparent sm:dark:bg-transparent p-4 sm:p-0 rounded-xl">
-                <div className="bg-stone-100 dark:bg-zinc-800 border border-stone-200 dark:border-zinc-700 p-3 rounded-sm text-[#1a1a1a] dark:text-zinc-100 shrink-0">
-                  <TrendingUp size={24} />
+              <div className="flex items-start gap-3.5 rounded-2xl border border-gray-200/80 bg-slate-50 p-4 dark:border-white/10 dark:bg-zinc-950">
+                <div className="shrink-0 rounded-xl bg-gray-200/70 p-2.5 text-gray-900 dark:bg-zinc-800 dark:text-zinc-100">
+                  <TrendingUp size={22} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-900 dark:text-zinc-100 text-base sm:text-lg">行业标杆</h4>
-                  <p className="text-sm text-gray-500 dark:text-zinc-400 mt-1">三门峡优秀传媒企业</p>
+                  <h3 className="text-base font-bold text-gray-900 dark:text-zinc-100">实战成果可核验</h3>
+                  <p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">
+                    26+ 合作商家主页实拍与真实后台数据
+                  </p>
                 </div>
               </div>
             </div>

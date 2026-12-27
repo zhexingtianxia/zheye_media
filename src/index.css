@@ -1,14 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Noto Serif SC", "STSong", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
   --color-brand-red: #c82e29;
   --color-brand-ink: #1a1a1a;
-  --color-brand-paper: #f4f1ea;
+  --color-brand-paper: #f8fafc;
 }
 
 html {
@@ -22,10 +21,16 @@ html.dark {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-brand-paper);
-  transition: background-color 300ms ease, color 300ms ease;
+  background-color: #f8fafc;
+  color: #111827;
+  transition: background-color 260ms ease, color 260ms ease;
 }
 
 html.dark body {
   background-color: #09090b;
+  color: #fafafa;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

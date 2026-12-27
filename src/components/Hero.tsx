@@ -1,75 +1,140 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Play } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { siteAsset } from '../sitePath';
 
 export const Hero = () => {
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <section id="home" className="relative min-h-[100svh] flex items-center pt-24 pb-12 overflow-hidden bg-slate-50 dark:bg-zinc-950 transition-colors duration-300">
-      {/* Background Elements */}
-      <div className="absolute top-0 right-0 w-full md:w-1/2 h-full bg-[#f0f9ff] dark:bg-zinc-900 skew-x-0 md:skew-x-[-10deg] md:translate-x-20 z-0 opacity-50 md:opacity-100" />
-      <div className="absolute top-20 right-10 md:right-20 w-64 md:w-96 h-64 md:h-96 bg-[#1a1a1a]/10 rounded-full blur-3xl z-0" />
-      <div className="absolute bottom-10 left-10 md:bottom-20 md:left-20 w-48 md:w-72 h-48 md:h-72 bg-[#c82e29]/10 rounded-full blur-3xl z-0" />
+    <section
+      id="home"
+      className="relative overflow-hidden bg-slate-50 pb-16 pt-28 transition-colors duration-300 dark:bg-zinc-950 lg:pb-24 lg:pt-32"
+    >
+      {/* 延续原版标志性右侧斜切装饰与柔和光晕 */}
+      <div className="absolute right-0 top-0 z-0 hidden h-full w-1/2 translate-x-20 skew-x-[-10deg] bg-[#f0f9ff] transition-colors duration-300 dark:bg-zinc-900 lg:block" />
+      <div className="pointer-events-none absolute right-10 top-20 z-0 h-72 w-72 rounded-full bg-slate-900/5 blur-3xl dark:bg-white/5" />
+      <div className="pointer-events-none absolute bottom-10 left-10 z-0 h-64 w-64 rounded-full bg-[#c82e29]/10 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center lg:text-left pt-10 lg:pt-0"
-          >
-            <div className="inline-flex items-center gap-2 bg-white dark:bg-zinc-900 px-4 py-2 rounded-full shadow-sm border border-gray-100 dark:border-white/10 mb-6 md:mb-8">
-              <span className="w-2 h-2 rounded-sm bg-[#c82e29]"></span>
-              <span className="text-xs sm:text-sm font-medium text-gray-600 dark:text-zinc-300 tracking-wide">官方认证 MCN 机构</span>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* 左侧核心宣言 */}
+          <div className="text-center lg:col-span-6 lg:text-left">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gray-200/80 bg-white px-4 py-1.5 shadow-sm dark:border-white/10 dark:bg-zinc-900">
+              <span className="h-2 w-2 rounded-sm bg-[#c82e29]" />
+              <span className="text-xs font-semibold tracking-wide text-gray-600 dark:text-zinc-300 sm:text-sm">
+                官方认证 MCN 机构 · 始于 2019
+              </span>
             </div>
-            
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-black text-gray-900 dark:text-zinc-50 leading-[1.2] md:leading-[1.1] mb-6">
-              喆也<span className="text-[#c82e29]">新媒体</span><br />
-              创造<span className="text-gray-800 dark:text-zinc-200">无限可能</span>
+
+            <h1 className="mb-5 font-serif text-4xl font-black leading-[1.15] text-gray-900 dark:text-zinc-50 sm:text-5xl lg:text-6xl">
+              喆也<span className="text-[#c82e29] dark:text-[#dc3a35]">新媒体</span>
+              <br />
+              创造无限可能
             </h1>
-            
-            <p className="text-base sm:text-lg text-gray-600 dark:text-zinc-400 mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-              立足三门峡，辐射全国。我们深耕数字内容与直播电商领域，为您提供专业的一站式新媒体解决方案。
-            </p>
-            
-            <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-              <Link to="/contact" className="w-full sm:w-auto justify-center bg-[#c82e29] text-[#f4f1ea] px-8 py-4 rounded-sm font-serif font-bold text-lg hover:bg-[#a02220] transition-all shadow-xl shadow-red-900/20 flex items-center gap-2 group">
-                立即咨询
-                <ArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link to="/cases" className="w-full sm:w-auto justify-center bg-white dark:bg-zinc-900 text-[#1a1a1a] dark:text-zinc-100 px-8 py-4 rounded-sm font-serif font-bold text-lg hover:bg-gray-50 dark:hover:bg-zinc-800 transition-all shadow-md border border-gray-200 dark:border-white/10 flex items-center gap-2">
-                <Play size={20} className="fill-gray-800" />
-                了解更多
-              </Link>
-            </div>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative hidden md:block mt-10 lg:mt-0"
-          >
-            <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/20 dark:shadow-black/50 border-4 border-white dark:border-zinc-800 transform lg:rotate-[-2deg] hover:rotate-0 transition-all duration-500">
-              <img 
-                src="https://picsum.photos/seed/media/800/600" 
-                alt="Live Streaming Studio" 
-                className="w-full h-auto object-cover aspect-video lg:aspect-auto"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent flex items-end p-6 md:p-8">
-                <div className="text-white">
-                  <p className="font-bold text-lg md:text-xl">专业直播基地</p>
-                  <p className="text-white/80 text-xs md:text-sm mt-1">Professional Live Streaming Base</p>
+            <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-gray-600 dark:text-zinc-400 sm:text-lg lg:mx-0">
+              立足三门峡，辐射全国。深耕数字内容、直播电商与本地生活全案运营，用爆款短视频、团购直播与 AI 剧情短剧，为您带来看得见的曝光、核销与客资增长。
+            </p>
+
+            <div className="flex flex-col justify-center gap-3.5 sm:flex-row lg:justify-start">
+              <button
+                type="button"
+                onClick={() => scrollTo('contact')}
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#c82e29] px-7 py-3.5 font-serif text-base font-bold text-white shadow-lg shadow-red-900/20 transition-all hover:-translate-y-0.5 hover:bg-[#a6221e]"
+              >
+                联系我们
+                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollTo('cases')}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-7 py-3.5 font-serif text-base font-bold text-gray-900 shadow-sm transition-colors hover:border-[#c82e29] hover:text-[#c82e29] dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-red-400"
+              >
+                查看真实商家案例
+              </button>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-gray-200/80 pt-5 text-xs text-gray-500 dark:border-white/10 dark:text-zinc-400 sm:text-sm lg:justify-start">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 size={15} className="text-[#c82e29]" />
+                抖音 MCN / 直播公会
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 size={15} className="text-[#c82e29]" />
+                视频号 · B站 · 快手认证
+              </span>
+            </div>
+          </div>
+
+          {/* 右侧：原版微倾斜圆角展示大卡（融合真实商家主页微缩图 + 硬核数据看板，彻底替换假图） */}
+          <div className="relative lg:col-span-6">
+            <div className="pointer-events-none absolute -left-5 -top-5 hidden h-28 w-28 rounded-2xl bg-[#c82e29]/10 sm:block" />
+            <div className="pointer-events-none absolute -bottom-5 -right-5 hidden h-32 w-32 rotate-12 rounded-2xl bg-gray-900/10 dark:bg-white/5 sm:block" />
+
+            <div className="relative z-10 overflow-hidden rounded-3xl border-4 border-white bg-zinc-950 shadow-2xl shadow-slate-900/15 transition-transform duration-500 dark:border-zinc-800 dark:shadow-black/50 lg:-rotate-1 lg:hover:rotate-0">
+              <div className="bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-950 p-5 text-white sm:p-6">
+                <div className="mb-4 flex items-center justify-between text-xs text-zinc-400">
+                  <span className="rounded-full bg-white/10 px-3 py-1 font-semibold text-white">
+                    真实服务商家主页与战绩实证
+                  </span>
+                  <span>均源自真实后台</span>
+                </div>
+
+                {/* 3 张真实标杆商家手机主页直观缩略展示 */}
+                <div className="mb-5 grid grid-cols-3 gap-2.5 sm:gap-3">
+                  {[
+                    { src: '/optimized/merchants/thumbs/case.webp', name: '老段·装修精选', stat: '42.3万粉' },
+                    { src: '/optimized/merchants/thumbs/case3.webp', name: '金宝烤肉串串', stat: '41.44%转化' },
+                    { src: '/optimized/merchants/thumbs/case24.webp', name: '火焱院十碗席', stat: 'AI短剧破圈' },
+                  ].map((item) => (
+                    <button
+                      key={item.name}
+                      type="button"
+                      onClick={() => scrollTo('cases')}
+                      className="group relative overflow-hidden rounded-xl border border-white/15 bg-zinc-900 text-left transition-transform hover:-translate-y-0.5"
+                    >
+                      <div className="aspect-[9/13] w-full overflow-hidden">
+                        <img
+                          src={siteAsset(item.src)}
+                          alt={item.name}
+                          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                          loading="eager"
+                        />
+                      </div>
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-2">
+                        <p className="truncate text-[11px] font-bold text-white">{item.name}</p>
+                        <p className="text-[10px] font-semibold text-red-400">{item.stat}</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+
+                {/* 核心战绩汇总条 */}
+                <div className="grid grid-cols-3 gap-2.5 border-t border-white/10 pt-4 text-center sm:text-left">
+                  <div className="rounded-xl bg-white/5 px-3 py-2.5">
+                    <div className="font-serif text-lg font-black tabular-nums text-white sm:text-xl">
+                      42.3万
+                    </div>
+                    <div className="text-[11px] text-zinc-400">垂类标杆粉丝</div>
+                  </div>
+                  <div className="rounded-xl bg-white/5 px-3 py-2.5">
+                    <div className="font-serif text-lg font-black tabular-nums text-red-400 sm:text-xl">
+                      <span className="font-sans text-sm">¥</span>94,387
+                    </div>
+                    <div className="text-[11px] text-zinc-400">单周期后台成交</div>
+                  </div>
+                  <div className="rounded-xl bg-white/5 px-3 py-2.5">
+                    <div className="font-serif text-lg font-black tabular-nums text-white sm:text-xl">
+                      +3729%
+                    </div>
+                    <div className="text-[11px] text-zinc-400">核销环比峰值</div>
+                  </div>
                 </div>
               </div>
             </div>
-            
-            {/* Decorative elements */}
-            <div className="absolute -bottom-6 -right-6 md:-bottom-10 md:-right-10 w-32 h-32 md:w-40 md:h-40 bg-[#1a1a1a] rounded-sm -z-10 opacity-10 rotate-12"></div>
-            <div className="absolute -top-6 -left-6 md:-top-10 md:-left-10 w-32 h-32 md:w-40 md:h-40 bg-[#c82e29] rounded-sm -z-10 opacity-10"></div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

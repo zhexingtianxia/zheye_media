@@ -15,23 +15,45 @@ export const ThemeToggle = () => {
     return () => window.removeEventListener(THEME_CHANGE_EVENT, syncTheme);
   }, []);
 
-  const toggleTheme = () => {
-    const nextIsDark = !getIsDark();
-    document.documentElement.classList.toggle('dark', nextIsDark);
-    localStorage.setItem(THEME_STORAGE_KEY, nextIsDark ? 'dark' : 'light');
-    setIsDark(nextIsDark);
+  const applyTheme = (nextDark: boolean) => {
+    document.documentElement.classList.toggle('dark', nextDark);
+    localStorage.setItem(THEME_STORAGE_KEY, nextDark ? 'dark' : 'light');
+    setIsDark(nextDark);
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };
 
   return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white/80 text-gray-700 shadow-sm backdrop-blur transition-all hover:border-[#c82e29]/50 hover:text-[#c82e29] dark:border-white/10 dark:bg-zinc-900/80 dark:text-amber-300 dark:hover:border-amber-300/40 dark:hover:text-amber-200"
-      aria-label={isDark ? '切换到日间模式' : '切换到夜间模式'}
-      title={isDark ? '切换到日间模式' : '切换到夜间模式'}
+    <div
+      className="inline-flex items-center rounded-full border border-gray-200 bg-gray-100/90 p-1 shadow-inner dark:border-white/15 dark:bg-zinc-800/90"
+      role="group"
+      aria-label="切换白天或夜间模式"
     >
-      {isDark ? <Sun size={19} /> : <Moon size={19} />}
-    </button>
+      <button
+        type="button"
+        onClick={() => applyTheme(false)}
+        aria-pressed={!isDark}
+        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-all sm:px-3 ${
+          !isDark
+            ? 'bg-[#c82e29] text-white shadow-sm'
+            : 'text-gray-600 hover:text-gray-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+        }`}
+      >
+        <Sun size={13} />
+        <span>白天</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => applyTheme(true)}
+        aria-pressed={isDark}
+        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-all sm:px-3 ${
+          isDark
+            ? 'bg-[#dc3a35] text-white shadow-sm'
+            : 'text-gray-600 hover:text-gray-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+        }`}
+      >
+        <Moon size={13} />
+        <span>夜间</span>
+      </button>
+    </div>
   );
 };
