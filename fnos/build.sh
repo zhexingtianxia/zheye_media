@@ -6,7 +6,7 @@ mkdir -p "$out"
 out="$(cd "$out" && pwd)"
 cd "$(dirname "$0")/.."
 
-version=1.0.1
+version=1.0.2
 revision="$(git rev-parse --short HEAD)"
 if [[ -n "$(git status --porcelain)" ]]; then revision="$revision-local"; fi
 package="zheye-media-$version-fnos-x86_64.fpk"
